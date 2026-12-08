@@ -1,0 +1,14 @@
+name: Build disk image
+
+on:
+  workflow_dispatch:
+
+jobs:
+  disk:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sw_vers
+          ls -la
+          ls -la scripts 2>/dev/null || true
