@@ -1,0 +1,31 @@
+name: Build disk image
+
+on:
+  workflow_dispatch:
+
+jobs:
+  disk:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check macOS build
+        run: sw_vers
+
+      - name: Build disk image
+        run: |
+          mkdir -p out
+          echo "Placeholder - swap in make-disk command" > out/test.txt
+          ls -lh out
+
+      - name: Compress image
+        run: |
+          zstd -T0 -3 out/* || gzip -1 out/*
+          ls -lh out
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: xnu-disk
+          path: out/*
+          retention-days: 1
